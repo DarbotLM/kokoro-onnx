@@ -89,10 +89,11 @@ See [examples](examples)
 ### Python compatibility
 
 The package requires CPython 3.15.2+, NumPy 2.5.5+, and ONNX Runtime 1.33.0+
-(`cp315`). Standard (GIL-enabled) Python 3.15.2 is supported and validated;
-free-threaded builds are not currently tested. Native `cp315` wheels for
-`onnxruntime 1.33.0` (LTO, no telemetry, `pybind11 3.1.0`, `CMake 4.5.1`,
-`Ninja 1.13.2`) and `onnx 1.24.0` (`nanobind 3.1.0`) are provided through
+(`cp315` / `cp315t`). Both standard (GIL-enabled) and free-threaded (`GIL=False`,
+`python3.15t`) CPython 3.15.2 builds are supported and validated. Native `cp315`
+and `cp315t` wheels for `onnxruntime 1.33.0` (LTO, no telemetry, `pybind11 3.1.0`,
+`CMake 4.5.1`, `Ninja 1.13.2`), `onnx 1.24.0` (`nanobind 3.1.0`), and
+`ml_dtypes 0.7.0` are provided through
 [DarbotLM/fonnx](https://github.com/DarbotLM/fonnx/releases) and resolved via
 `[tool.uv] find-links` for local sibling checkouts (`../dist/wheels-cp315`).
 
@@ -117,7 +118,7 @@ overwrites the GPU module, reinstall `onnxruntime-gpu` last. This condition is
 detected and reported instead of silently losing CUDA support.
 
 
-The web demo uses Gradio 6.27+ and keeps text input, phoneme output, audio
+The web demo uses Gradio 6.33+ and keeps text input, phoneme output, audio
 playback/download, and optional 50/50 voice blending:
 
 ```console

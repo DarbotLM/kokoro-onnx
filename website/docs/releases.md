@@ -25,11 +25,11 @@ The `py315-2026.12.02` release series upgrades the entire speech stack to
 - [ONNX release](https://github.com/DarbotLM/kokoro-onnx/releases/tag/py315-2026.12.02):
   Python 3.15.2 `kokoro-onnx 0.6.1` wheel/sdist targeting `onnxruntime>=1.33.0` and `numpy>=2.5.5`.
 - [Kokoro release](https://github.com/DarbotLM/kokoro/releases/tag/py315-2026.12.02):
-  Python 3.15.2 `kokoro 0.9.4` wheel/sdist with `torch>=2.15.0`, `transformers>=5.24.1`,
-  `huggingface-hub>=2.4.0`, `onnx>=1.24.0`, and `onnxruntime>=1.33.0`.
+  Python 3.15.2 `kokoro 0.9.4` wheel/sdist with `torch>=2.15.0`, `transformers>=5.25.1`,
+  `huggingface-hub>=2.5.0`, `loguru>=0.8.0`, `onnx>=1.24.0`, and `onnxruntime>=1.33.0`.
 - [Misaki release](https://github.com/DarbotLM/misaki/releases/tag/py315-2026.12.02):
   Python 3.15.2 `misaki 0.9.4+py315.2` wheel/sdist with `numpy>=2.5.5`, `spacy>=3.8.18`,
-  `phonemizer>=3.6.0`, `torch>=2.15.0`, and `transformers>=5.24.1`.
+  `thinc>=10.0.0`, `phonemizer>=3.6.0`, `torch>=2.15.0`, `transformers>=5.25.1`, and `trf` extra (`spacy-curated-transformers>=0.3.1`).
 - [Gen-Audio release](https://github.com/DarbotLM/gen-audio/releases/tag/v0.8.0):
   Python 3.15.2 `gen-audio 0.8.0` wheel/sdist and native Windows x64 desktop installers (`NSIS`, `MSI`, `MSIX`, `NuGet`) with `library_r5` 8-layer BitCube analysis.
 

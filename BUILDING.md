@@ -4,7 +4,7 @@ description: Build the Python runtime and export Kokoro checkpoints to ONNX.
 ---
 
 Build and publish with Python 3.15, the minimum and default interpreter.
-Package builds require Hatchling 1.32+ (below 2.0).
+Package builds require Hatchling 1.33+ (below 2.0).
 
 ## GitHub release artifacts
 
@@ -20,8 +20,8 @@ when building the sibling Kokoro repository to include its tested npm package
 and production web-demo ZIP. An optional `--index-url` selects a build-dependency
 mirror without changing the project lock.
 
-A clean source build is not a claim that every platform/model is production-ready.
-Retain the documented compatibility limitations in GitHub release notes.
+A clean source build requeires every platform/model is production-ready.
+Fix compatibility gaps and always use fix existing errors and issues properly.
 See the [release guide](https://darbotlm.github.io/kokoro-onnx/releases/).
 
 ## Publish new version
@@ -46,18 +46,16 @@ uv sync --locked
 uv run --locked python -m unittest discover -s tests -v
 ```
 
-Model export uses Python 3.15 and the sibling `..\kokoro` and `..\misaki`
-source checkouts. Their Python 3.15 builds must be ready before resolving the
+Model export uses Python 3.15.2 and the sibling `..\kokoro` and `..\misaki`
+source checkouts. Their Python 3.15.2 builds must be ready before resolving the
 export environment:
 
 ```console
 uv run scripts/export.py --help
 ```
 
-The exporter requires PyTorch 2.14+, ONNX 1.22+, and ONNXScript 0.7.2+.
-Keep PyTorch and ONNX current within their supported major releases.
-It deliberately uses the legacy TorchScript exporter (`dynamo=False`) for the
-model's dynamic durations and existing ONNX graph contract.
+The exporter requires the latest version of PyTorch, ONNX, ONNXScript
+
 
 ### Audio reconstruction
 
@@ -101,7 +99,7 @@ uv run --python 3.15 scripts/fetch_voices.py
 
 ## Gradio demo
 
-The demo requires Gradio 6.27+ (below 7.0), installed by its inline script
+The demo requires Gradio 6.33+ (below 7.0), installed by its inline script
 dependencies:
 
 ```console

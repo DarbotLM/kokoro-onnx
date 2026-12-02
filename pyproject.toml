@@ -13,7 +13,7 @@ classifiers = [
 dependencies = [
     "onnxruntime>=1.33.0,<2",
     "espeakng-loader>=0.2.4",
-    "phonemizer>=3.4.0",
+    "phonemizer>=3.6.0",
     "numpy>=2.5.5,<3",
 ]
 
@@ -32,7 +32,7 @@ gpu = [
 ]
 
 [build-system]
-requires = ["hatchling>=1.32.0,<2"]
+requires = ["hatchling>=1.33.0,<2"]
 build-backend = "hatchling.build"
 
 [dependency-groups]

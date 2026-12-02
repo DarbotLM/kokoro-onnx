@@ -12,7 +12,7 @@ title: Troubleshooting
 | Empty / NaN audio | Model/runtime/precision incompatibility | Capture diagnostics; do not normalize into a silent WAV |
 | Missing timestamps | Graph has no duration output | Use a duration-capable export |
 | Speed 0.9 rounded | Legacy integer speed input | Re-export using float speed |
-| `trf=True` rejected | Unsupported spaCy transformer stack | Use documented `trf=False` path |
+| `trf=True` import error | Missing `misaki[trf]` extra | Install `misaki[trf]` with `DarbotLM/fonnx` `spacy 3.8.20` + `thinc 10.0.0` + `spacy-curated-transformers 0.3.1` wheels |
 | Browser stuck loading | Model download, GPU, CORS, or worker error | Inspect visible error and browser console |
 | Package download TLS error | Network or certificate path | Use an approved mirror; never disable TLS validation |
 | Static site 404 after deploy | Pages/base URL mismatch | Confirm Actions-based Pages and `/kokoro-onnx/` base URL |
