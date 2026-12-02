@@ -2,7 +2,7 @@
 # requires-python = ">=3.15"
 # dependencies = [
 #     "kokoro>=0.9.4",
-#     "misaki[en]==0.9.4+py315.1",
+#     "misaki[en]==0.9.4+py315.2",
 #     "numpy>=2.5.5,<3",
 #     "coloredlogs",
 #     "onnx>=1.24.0,<2",

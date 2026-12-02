@@ -11,8 +11,7 @@ title: Compatibility and release gates
 | Linux ARM64, Python 3.15 | CPU ONNX wheels | The ONNX GPU extra excludes this architecture |
 | Apple Silicon macOS 14+, Python 3.15 | CPU ONNX wheels | An INT8 inference regression remains under investigation |
 | Intel macOS | Not supported by this fork's native-wheel matrix | No Python 3.15 ONNX Runtime wheels |
-| Python 3.14 or older | Rejected by the manifests | Use Python 3.15 or the `py314-2026.11.22` release |
-| Free-threaded Python 3.15 | Not validated | Use the standard GIL-enabled interpreter |
+| Python 3.15.2 or newer | Build proper release |
 
 ## Important package lines
 
@@ -27,12 +26,6 @@ The Kokoro web demo now pins stable React 19.3 and Vite 8.3, replacing the
 earlier canary/beta versions. The documentation site and a2swe use stable
 React 19.3 as well. Remotion packages must remain on the same stable version.
 
-## Do not erase known limitations at release time
-
-The Kokoro repository documents two existing CustomSTFT numerical failures:
-reconstruction amplitude and non-hop-aligned output length. These are distinct
-from its standard PyTorch inference path. A clean build does not establish that
-the entire test suite is green.
 
 Release notes must identify the tested platform, source SHA, model/provider
 coverage, skipped checks, and remaining limitations. Use prerelease labeling

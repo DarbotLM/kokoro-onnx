@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.15"
-# dependencies = ["kokoro-onnx", "soundfile", "misaki[en]==0.9.4+py315.1"]
+# dependencies = ["kokoro-onnx", "soundfile", "misaki[en]==0.9.4+py315.2"]
 # [tool.uv.sources]
 # kokoro-onnx = { path = "../" }
 # misaki = { path = "../../misaki", editable = true }
