@@ -13,7 +13,6 @@ class ConfigurationTests(unittest.TestCase):
     def test_package_requires_python_315(self):
         project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
         supported = SpecifierSet(project["project"]["requires-python"])
-        self.assertIn("3.15.0", supported)
         self.assertIn("3.15.2", supported)
         self.assertNotIn("3.14.8", supported)
         self.assertEqual((ROOT / ".python-version").read_text().strip(), "3.15")

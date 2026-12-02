@@ -153,7 +153,6 @@ def export(model: KModelForONNX, path: Path, voice: str) -> None:
             "duration": {0: "input_ids_len"},
         },
         do_constant_folding=True,
-        dynamo=False,
     )
     onnx.checker.check_model(onnx.load(str(path)))
     print(f"exported {path} ({path.stat().st_size / 1e6:.0f} MB)")

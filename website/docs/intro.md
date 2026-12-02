@@ -25,8 +25,7 @@ assumption that the upstream PyPI packages contain these changes.
 Native package availability is not a certification of every model/provider
 combination. Read the [compatibility matrix](compatibility.md) before deployment.
 Model weights and dictionaries are separate downloads with their own licenses.
-The browser demo now uses stable React 19.3 and Vite 8.3; this documentation
-site uses stable React 19.3 and Docusaurus 3.10.2.
+
 
 Use the sidebar or local search to browse the full wiki. Search runs in your
 browser; this site does not send documentation queries to an external AI service.
