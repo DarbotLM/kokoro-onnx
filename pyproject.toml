@@ -36,7 +36,7 @@ requires = ["hatchling>=1.33.0,<2"]
 build-backend = "hatchling.build"
 
 [dependency-groups]
-dev = ["ruff>=0.16.7,<1", "sounddevice>=0.5.6,<1", "soundfile>=0.14.0,<1"]
+dev = ["ruff>=0.17.6,<1", "sounddevice>=0.5.6,<1", "soundfile>=0.14.0,<1"]
 
 [tool.uv]
 find-links = ["../dist/wheels-cp315"]
@@ -48,7 +48,7 @@ required-environments = [
 ]
 
 [tool.ruff]
-required-version = ">=0.16.0"
+required-version = ">=0.17.0"
 output-format = "concise"
 show-fixes = true
 
