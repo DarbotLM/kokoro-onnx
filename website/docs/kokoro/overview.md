@@ -6,7 +6,7 @@ title: Kokoro repository overview
 
 | Directory | Runtime | Role |
 | --- | --- | --- |
-| `kokoro` | Python 3.14 / PyTorch | Model and text-to-speech pipeline |
+| `kokoro` | Python 3.15 / PyTorch | Model and text-to-speech pipeline |
 | `demo` | Python / Gradio | PyTorch-backed interactive demo |
 | `examples` | Python | Export and usage examples |
 | `kokoro.js` | Node.js / browser | Transformers.js library |

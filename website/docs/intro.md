@@ -1,7 +1,7 @@
 ---
 slug: /
 title: Kokoro speech stack wiki
-description: Installation, APIs, production operations, and integration guidance for the DarbotLM Python 3.14 Kokoro forks.
+description: Installation, APIs, production operations, and integration guidance for the DarbotLM Python 3.15 Kokoro forks.
 ---
 
 This wiki covers the **DarbotLM** forks of Kokoro ONNX, Kokoro, and Misaki. It is

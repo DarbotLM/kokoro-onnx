@@ -1,5 +1,5 @@
 # /// script
-# requires-python = ">=3.14,<3.15"
+# requires-python = ">=3.15"
 # dependencies = [
 #     "gradio>=6.27.0,<7",
 #     "kokoro-onnx>=0.6.1",

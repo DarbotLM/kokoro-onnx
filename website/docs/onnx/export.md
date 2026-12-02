@@ -3,7 +3,7 @@ title: Export and model provenance
 ---
 
 Run export from the ONNX checkout with sibling Kokoro and Misaki forks available.
-The script's inline uv metadata selects those local sources and Python 3.14.
+The script's inline uv metadata selects those local sources and Python 3.15.
 
 ```powershell
 uv run scripts\export.py --help

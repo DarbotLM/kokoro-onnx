@@ -4,7 +4,7 @@ title: Troubleshooting
 
 | Symptom | Likely cause | Next action |
 | --- | --- | --- |
-| Python requirement rejection | Wrong interpreter | Use standard CPython 3.14 |
+| Python requirement rejection | Wrong interpreter | Use standard CPython 3.15 |
 | Missing Misaki local version | Upstream package substituted | Install the paired fork wheel or sibling checkout |
 | eSpeak API/import inconsistency | Overlapping phonemizer distributions | Sync current locks and reinstall upstream phonemizer |
 | CUDA requested but unavailable | Wrong ORT distribution, driver, or DLLs | Inspect providers and follow the GPU guide |

@@ -10,14 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ConfigurationTests(unittest.TestCase):
-    def test_package_requires_python_314(self):
+    def test_package_requires_python_315(self):
         project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
         supported = SpecifierSet(project["project"]["requires-python"])
-        self.assertIn("3.14.0", supported)
-        self.assertIn("3.14.7", supported)
-        self.assertNotIn("3.13.9", supported)
-        self.assertNotIn("3.15.0", supported)
-        self.assertEqual((ROOT / ".python-version").read_text().strip(), "3.14")
+        self.assertIn("3.15.0", supported)
+        self.assertIn("3.15.2", supported)
+        self.assertNotIn("3.14.8", supported)
+        self.assertEqual((ROOT / ".python-version").read_text().strip(), "3.15")
 
     def test_gpu_extra_selects_windows_and_linux_x64_only(self):
         project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
@@ -39,7 +38,7 @@ class ConfigurationTests(unittest.TestCase):
                 ]
                 self.assertEqual(bool(selected), expected)
 
-    def test_inline_scripts_require_python_314(self):
+    def test_inline_scripts_require_python_315(self):
         scripts = [
             *(ROOT / "scripts").glob("*.py"),
             *(ROOT / "examples").glob("*.py"),
@@ -52,5 +51,5 @@ class ConfigurationTests(unittest.TestCase):
                 block = content.split("# ///", 2)[1].splitlines()[1:]
                 metadata = tomllib.loads("\n".join(line[2:] for line in block))
                 supported = SpecifierSet(metadata["requires-python"])
-                self.assertIn("3.14.0", supported)
-                self.assertNotIn("3.13.9", supported)
+                self.assertIn("3.15.0", supported)
+                self.assertNotIn("3.14.8", supported)

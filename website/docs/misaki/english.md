@@ -22,9 +22,7 @@ The existing compatibility tests can exercise lexical behavior without a neural
 model download; that is not a substitute for testing your application's actual
 model and language resources.
 
-`trf=True` is unavailable on this Python 3.14 stack and fails before downloading.
-There is no silent fallback from a requested transformer pipeline to the small
-model. Do not remove this guard without resolving spaCy/Thinc compatibility.
+
 
 ## Pronunciation overrides
 

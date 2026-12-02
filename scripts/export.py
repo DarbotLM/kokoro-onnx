@@ -1,13 +1,13 @@
 # /// script
-# requires-python = ">=3.14,<3.15"
+# requires-python = ">=3.15"
 # dependencies = [
 #     "kokoro>=0.9.4",
-#     "misaki[en]==0.9.4+py314.1",
-#     "numpy>=2.5.3,<3",
+#     "misaki[en]==0.9.4+py315.1",
+#     "numpy>=2.5.5,<3",
 #     "coloredlogs",
-#     "onnx>=1.22.0,<2",
+#     "onnx>=1.24.0,<2",
 #     "onnx-ir>=1.0.0,<2",
-#     "onnxruntime>=1.30.0,<2",
+#     "onnxruntime>=1.33.0,<2",
 #     "psutil",
 #     "onnxscript>=0.7.2,<0.8",
 #     "torch>=2.14.0,<3",

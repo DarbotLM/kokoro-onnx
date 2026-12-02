@@ -22,7 +22,7 @@ from kokoro_onnx import Kokoro
 tts = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
 try:
     audio, sample_rate = tts.create(
-        "Hello from the Python 3.14 speech stack.",
+        "Hello from the Python 3.15 speech stack.",
         voice="af_heart",
         speed=1.0,
         lang="en-us",

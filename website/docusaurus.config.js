@@ -1,6 +1,6 @@
 const config = {
   title: "Kokoro speech stack",
-  tagline: "The Python 3.14 forks: runtime, synthesis, and pronunciation",
+  tagline: "The Python 3.15 forks: runtime, synthesis, and pronunciation",
   url: "https://darbotlm.github.io",
   baseUrl: "/kokoro-onnx/",
   organizationName: "DarbotLM",

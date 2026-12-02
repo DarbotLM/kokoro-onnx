@@ -32,7 +32,7 @@ Browser demo: `npm ci`, `npm run typecheck`, `npm run lint`, `npm run build`.
 ## Upgrade discipline
 
 Inspect current manifests and lockfiles before selecting versions. Preserve
-Python 3.14 constraints and platform markers. Do not force stable-only peers to
+Python 3.15 constraints and platform markers. Do not force stable-only peers to
 accept prereleases without documenting and validating the deviation.
 
 Use the package manager to regenerate locks. Temporary registry metadata or

@@ -6,15 +6,15 @@ readme = "README.md"
 authors = [
     { name = "thewh1teagle", email = "61390950+thewh1teagle@users.noreply.github.com" },
 ]
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.15"
 classifiers = [
-    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
-    "onnxruntime>=1.30.0,<2",
+    "onnxruntime>=1.33.0,<2",
     "espeakng-loader>=0.2.4",
     "phonemizer>=3.4.0",
-    "numpy>=2.5.3,<3",
+    "numpy>=2.5.5,<3",
 ]
 
 [project.urls]
@@ -28,7 +28,7 @@ Issues = "https://github.com/DarbotLM/kokoro-onnx/issues"
 # Install with kokoro-onnx[gpu]
 gpu = [
     # onnxruntime-gpu is not available on Linux ARM or macOS
-    "onnxruntime-gpu[cuda,cudnn]>=1.30.0,<2; (platform_machine == 'x86_64' or platform_machine == 'AMD64') and sys_platform != 'darwin'",
+    "onnxruntime-gpu[cuda,cudnn]>=1.33.0,<2; (platform_machine == 'x86_64' or platform_machine == 'AMD64') and sys_platform != 'darwin'",
 ]
 
 [build-system]
@@ -39,6 +39,7 @@ build-backend = "hatchling.build"
 dev = ["ruff>=0.16.7,<1", "sounddevice>=0.5.6,<1", "soundfile>=0.14.0,<1"]
 
 [tool.uv]
+find-links = ["../dist/wheels-cp315"]
 required-environments = [
     "sys_platform == 'win32' and platform_machine == 'AMD64'",
     "sys_platform == 'linux' and platform_machine == 'x86_64'",

@@ -3,8 +3,7 @@ title: Misaki pronunciation engine
 ---
 
 [Misaki](https://github.com/DarbotLM/misaki) converts graphemes to phonemes for
-speech synthesis. It does not generate audio on its own. This fork identifies as
-`0.9.4+py314.1` and requires Python 3.14.
+speech synthesis. It does not generate audio on its own. This fork identifies requires Python 3.15.
 
 ```powershell
 uv sync --locked --extra en

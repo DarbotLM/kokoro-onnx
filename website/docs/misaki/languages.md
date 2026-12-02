@@ -20,12 +20,12 @@ download, although it can download its own Open JTalk resources. NLTK CMU data
 can also be downloaded by language checks.
 
 Japanese width normalization uses jaconv rather than the older mojimoji native
-extension. This removes a Python 3.14 compatibility obstacle without making
+extension. This removes a Python 3.15 compatibility obstacle without making
 every Japanese backend resource-free.
 
 Hebrew is not supported by this fork's dependency set. The old extra was removed
 because its upstream package was unavailable and the replacement excluded
-Python 3.14.
+Python 3.15.
 
 Source of truth: [optional dependencies](https://github.com/DarbotLM/misaki/blob/main/pyproject.toml)
 and [language examples](https://github.com/DarbotLM/kokoro-onnx/tree/main/examples).

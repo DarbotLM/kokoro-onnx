@@ -1,6 +1,6 @@
 # /// script
-# requires-python = ">=3.14,<3.15"
-# dependencies = ["kokoro-onnx", "soundfile", "misaki[zh]==0.9.4+py314.1"]
+# requires-python = ">=3.15"
+# dependencies = ["kokoro-onnx", "soundfile", "misaki[zh]==0.9.4+py315.1"]
 # [tool.uv.sources]
 # kokoro-onnx = { path = "../" }
 # misaki = { path = "../../misaki", editable = true }
@@ -10,7 +10,7 @@ Usage:
 1.
     Install uv from https://docs.astral.sh/uv/getting-started/installation
 2.
-    Use this repository beside the Python 3.14 kokoro and misaki checkouts.
+    Use this repository beside the Python 3.15 kokoro and misaki checkouts.
 3.
     Download these files
     https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.1-zh.onnx

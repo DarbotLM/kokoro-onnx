@@ -2,8 +2,8 @@
 title: Start from reproducible checkouts
 ---
 
-Install Git, uv, and standard CPython 3.14. These Python forks deliberately
-require `>=3.14,<3.15`. Use Node.js 24 for the JavaScript projects and this wiki.
+Install Git, uv, and standard CPython 3.15. These Python forks require
+`>=3.15`. Use Node.js 24 for the JavaScript projects and this wiki.
 
 Clone the repositories as siblings so existing uv source mappings resolve:
 

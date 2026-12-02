@@ -6,7 +6,7 @@ Clone Misaki beside Kokoro, then:
 
 ```powershell
 cd kokoro
-uv sync --locked --python 3.14
+uv sync --locked --python 3.15
 uv run --no-sync kokoro --text "Hello world." --output-file hello.wav
 ```
 
