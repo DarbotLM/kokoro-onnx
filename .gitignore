@@ -38,3 +38,4 @@ models/
 website/node_modules/
 website/.docusaurus/
 website/build/
+.gen-audio/
