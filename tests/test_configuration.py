@@ -50,5 +50,5 @@ class ConfigurationTests(unittest.TestCase):
                 block = content.split("# ///", 2)[1].splitlines()[1:]
                 metadata = tomllib.loads("\n".join(line[2:] for line in block))
                 supported = SpecifierSet(metadata["requires-python"])
-                self.assertIn("3.15.0", supported)
+                self.assertIn("3.15.2", supported)
                 self.assertNotIn("3.14.8", supported)

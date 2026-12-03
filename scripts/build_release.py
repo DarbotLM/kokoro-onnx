@@ -29,6 +29,7 @@ def main():
     parser.add_argument("--javascript", action="store_true", help="Build kokoro.js when the selected repository contains it.")
     parser.add_argument("--website", action="store_true", help="Build and archive this repository's documentation website.")
     parser.add_argument("--index-url", help="Optional build-dependency mirror")
+    parser.add_argument("--no-isolation", action="store_true", help="Build via python -m build --no-isolation instead of uv build.")
     args = parser.parse_args()
     repo = args.repo.resolve(strict=True)
     output = args.output.resolve()
@@ -39,9 +40,9 @@ def main():
     commit = subprocess.check_output(
         ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
     ).strip()
-    uv = shutil.which("uv")
-    if not uv:
-        raise FileNotFoundError("uv is required")
+    uv = None if args.no_isolation else shutil.which("uv")
+    if not args.no_isolation and not uv:
+        raise FileNotFoundError("uv is required (or pass --no-isolation)")
     if args.javascript and not (repo / "kokoro.js" / "package-lock.json").is_file():
         parser.error("--javascript requires kokoro.js; use --website for the Kokoro-ONNX documentation.")
     if args.website and not (repo / "website" / "package-lock.json").is_file():
