@@ -105,7 +105,7 @@ wheels = [
 
 [[package]]
 name = "kokoro-onnx"
-version = "0.6.1"
+version = "0.9.4"
 source = { editable = "." }
 dependencies = [
     { name = "espeakng-loader" },

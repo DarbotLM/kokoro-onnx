@@ -26,7 +26,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--javascript", action="store_true")
+    parser.add_argument("--javascript", action="store_true", help="Build kokoro.js when the selected repository contains it.")
+    parser.add_argument("--website", action="store_true", help="Build and archive this repository's documentation website.")
     parser.add_argument("--index-url", help="Optional build-dependency mirror")
     args = parser.parse_args()
     repo = args.repo.resolve(strict=True)
@@ -35,17 +36,23 @@ def main():
         raise FileExistsError(
             f"Refusing to reuse an existing release directory: {output}"
         )
-    output.mkdir(parents=True)
     commit = subprocess.check_output(
         ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
     ).strip()
     uv = shutil.which("uv")
     if not uv:
         raise FileNotFoundError("uv is required")
-    with tempfile.TemporaryDirectory(prefix="kokoro-release-") as temporary:
-        scratch = Path(temporary)
-        archive = scratch / "source.tar"
-        source = scratch / "source"
+    if args.javascript and not (repo / "kokoro.js" / "package-lock.json").is_file():
+        parser.error("--javascript requires kokoro.js; use --website for the Kokoro-ONNX documentation.")
+    if args.website and not (repo / "website" / "package-lock.json").is_file():
+        parser.error("--website requires website/package-lock.json in the selected repository.")
+    output.mkdir(parents=True)
+    staging = repo / "build" / "release"
+    staging.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f"{commit[:12]}-", dir=staging) as temporary:
+        work = Path(temporary)
+        archive = work / "source.tar"
+        source = work / "source"
         source.mkdir()
         run(
             "git",
@@ -63,10 +70,14 @@ def main():
         manifest = tomllib.loads(
             (source / "pyproject.toml").read_text(encoding="utf-8")
         )
-        command = [uv, "build", "--project", str(source), "--out-dir", str(output)]
-        if args.index_url:
-            command.extend(["--default-index", args.index_url])
-        run(*command, cwd=source)
+        if args.no_isolation:
+            import sys
+            run(sys.executable, "-m", "build", "--no-isolation", "--outdir", str(output), str(source), cwd=source)
+        else:
+            command = [uv, "build", "--project", str(source), "--out-dir", str(output)]
+            if args.index_url:
+                command.extend(["--default-index", args.index_url])
+            run(*command, cwd=source)
         if args.javascript:
             npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
             if not npm:
@@ -85,6 +96,14 @@ def main():
             shutil.make_archive(
                 str(output / "kokoro-web-production"), "zip", demo / "dist"
             )
+        if args.website:
+            npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
+            if not npm:
+                raise FileNotFoundError("npm is required for website release artifacts")
+            website = source / "website"
+            run(npm, "ci", "--no-audit", "--no-fund", cwd=website)
+            run(npm, "run", "build", cwd=website)
+            shutil.make_archive(str(output / "kokoro-onnx-website"), "zip", website / "build")
         provenance = {
             "repository": manifest["project"]["urls"]["Repository"],
             "commit": commit,
