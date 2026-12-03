@@ -1,12 +1,12 @@
 [project]
 name = "kokoro-onnx"
-version = "0.9.4"
+version = "0.9.5"
 description = "TTS with kokoro and onnx runtime"
 readme = "README.md"
 authors = [
     { name = "thewh1teagle", email = "61390950+thewh1teagle@users.noreply.github.com" },
 ]
-requires-python = ">=3.15"
+requires-python = ">=3.15.2"
 classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
@@ -24,10 +24,7 @@ Issues = "https://github.com/DarbotLM/kokoro-onnx/issues"
 
 
 [project.optional-dependencies]
-# Windows/Linux GPU feature
-# Install with kokoro-onnx[gpu]
 gpu = [
-    # onnxruntime-gpu is not available on Linux ARM or macOS
     "onnxruntime-gpu[cuda,cudnn]>=1.33.0,<2; (platform_machine == 'x86_64' or platform_machine == 'AMD64') and sys_platform != 'darwin'",
 ]
 
@@ -39,7 +36,7 @@ build-backend = "hatchling.build"
 dev = ["ruff>=0.17.6,<1", "sounddevice>=0.5.6,<1", "soundfile>=0.14.0,<1"]
 
 [tool.uv]
-find-links = ["../dist/wheels-cp315"]
+find-links = ["https://github.com/DarbotLM/fonnx/releases/expanded_assets/py315-2026.12.02"]
 required-environments = [
     "sys_platform == 'win32' and platform_machine == 'AMD64'",
     "sys_platform == 'linux' and platform_machine == 'x86_64'",

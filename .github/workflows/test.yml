@@ -27,27 +27,40 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Install the latest version of uv
-        uses: astral-sh/setup-uv@v10.1.0
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: ${{ matrix.python }}
 
-      - name: Install locked dependencies
-        run: uv sync --locked --python ${{ matrix.python }}
+      - name: Create Python environment
+        run: uv venv --python ${{ matrix.python }} .venv
+
+      - name: Install hashed Windows CPU dependencies
+        if: runner.os == 'Windows'
+        run: uv pip install --python .venv --require-hashes -r requirements-windows-cpu.lock
+
+      - name: Install and check native dependencies
+        env:
+          UV_FIND_LINKS: ${{ vars.KOKORO_NATIVE_WHEEL_INDEX }}
+        run: |
+          uv pip install --python .venv . --group dev
+          uv pip check --python .venv
 
       - name: Unit tests
-        run: uv run --locked python -m unittest discover -s tests -v
+        run: uv run --no-sync python -m unittest discover -s tests -v
 
       - name: Download integration fixtures
         run: |
           curl --fail --location --retry 3 --output kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.int8.onnx
           curl --fail --location --retry 3 --output voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+          echo "ae315a79b623f244700e4afb9246c46a26066782e049ba174bf3ba433970ee9c  kokoro-v1.0.onnx" | sha256sum -c -
+          echo "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  voices-v1.0.bin" | sha256sum -c -
         shell: bash
 
       - name: Inference and streaming tests
         env:
           KOKORO_TEST_MODEL: kokoro-v1.0.onnx
           KOKORO_TEST_VOICES: voices-v1.0.bin
-        run: uv run --locked python -m unittest discover -s tests -p test_integration.py -v
+        run: uv run --no-sync python -m unittest discover -s tests -p test_integration.py -v
 
       - name: Build distributions
         run: uv build
@@ -56,8 +69,12 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: astral-sh/setup-uv@v10.1.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.15"
+      - name: Check configuration and build distributions
+        run: |
+          uv run --no-project --with packaging python -m unittest discover -s tests -p test_configuration.py -v
+          uv build
       - name: Test voice conversion
-        run: uv run --with "torch>=2.14.0,<3" --with requests --with tqdm python -m unittest discover -s tests -p test_fetch_voices.py -v
+        run: uv run --no-project --with "torch>=2.15.0,<3" --with "numpy>=2.5.5,<3" --with requests --with tqdm python -m unittest discover -s tests -p test_fetch_voices.py -v

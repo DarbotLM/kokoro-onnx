@@ -1,9 +1,12 @@
 # /// script
-# requires-python = ">=3.15"
+# requires-python = ">=3.15.2"
 # dependencies = [
-#     "gradio>=6.27.0,<7",
-#     "kokoro-onnx>=0.6.1",
+#     "gradio>=6.33.0,<7",
+#     "kokoro-onnx>=0.9.5,<1",
 # ]
+#
+# [tool.uv]
+# find-links = ["https://github.com/DarbotLM/fonnx/releases/expanded_assets/py315-2026.12.02"]
 #
 # [tool.uv.sources]
 # kokoro-onnx = { path = "../" }

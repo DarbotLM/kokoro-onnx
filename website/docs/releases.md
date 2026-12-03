@@ -7,9 +7,17 @@ Use the fork release pages, not similarly named upstream PyPI/npm packages:
 | Fork | Release page | Typical Python artifact |
 | --- | --- | --- |
 | DarbotLM FONNX | [Downloads](https://github.com/DarbotLM/fonnx/releases) | `onnxruntime-1.33.0-cp315-cp315-win_amd64.whl`, `onnx-1.24.0-cp315-cp315-win_amd64.whl` |
-| Kokoro ONNX | [Downloads](https://github.com/DarbotLM/kokoro-onnx/releases) | `kokoro_onnx-0.9.4-py3-none-any.whl` |
+| Kokoro ONNX | [Downloads](https://github.com/DarbotLM/kokoro-onnx/releases) | `kokoro_onnx-0.9.5-py3-none-any.whl` |
 | Kokoro | [Downloads](https://github.com/DarbotLM/kokoro/releases) | `kokoro-0.9.4-py3-none-any.whl` |
 | Misaki | [Downloads](https://github.com/DarbotLM/misaki/releases) | `misaki-0.9.4+py315.2-py3-none-any.whl` |
+
+## Kokoro ONNX 0.9.5
+
+[Download Kokoro ONNX 0.9.5](https://github.com/DarbotLM/kokoro-onnx/releases/tag/v0.9.5).
+The release contains the Python wheel, source distribution, Windows CPU
+dependency lock, production website, checksums and build provenance. The Windows x64 CPU environment targets CPython
+3.15.2, ONNX Runtime 1.33.0, NumPy 2.5.5 and phonemizer 3.6.0. See the
+[platform matrix](compatibility.md) for native runtime availability on other systems.
 
 ## December 2, 2026 build (`py315-2026.12.02`)
 
@@ -40,13 +48,13 @@ Download the wheel, source distribution if needed, and `SHA256SUMS.txt`.
 Compare each downloaded artifact against the checksum manifest:
 
 ```powershell
-Get-FileHash .\kokoro_onnx-0.9.4-py3-none-any.whl -Algorithm SHA256
+Get-FileHash .\kokoro_onnx-0.9.5-py3-none-any.whl -Algorithm SHA256
 ```
 
 Install the paired Python artifacts together in a Python 3.15 environment:
 
 ```powershell
-python -m pip install ".\misaki-0.9.4+py315.2-py3-none-any.whl" ".\kokoro-0.9.4-py3-none-any.whl" ".\kokoro_onnx-0.9.4-py3-none-any.whl"
+python -m pip install ".\misaki-0.9.4+py315.2-py3-none-any.whl" ".\kokoro-0.9.4-py3-none-any.whl" ".\kokoro_onnx-0.9.5-py3-none-any.whl"
 ```
 
 A `py3-none-any` wrapper wheel does not make its native dependencies universal.

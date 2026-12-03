@@ -1,6 +1,3 @@
-# This Action uses minimal steps to run in ~5 seconds to rapidly:
-# look for typos in the codebase using codespell, and
-# lint Python code using ruff and provide intuitive GitHub Annotations to contributors.
 name: ci
 on:
   push:

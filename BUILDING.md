@@ -3,47 +3,42 @@ title: Building
 description: Build the Python runtime and export Kokoro checkpoints to ONNX.
 ---
 
-Build and publish with Python 3.15, the minimum and default interpreter.
-Package builds require Hatchling 1.33+ (below 2.0).
+## Build the GitHub release
 
-## GitHub release artifacts
-
-Build from an isolated archive of committed source, not an existing `dist` folder:
+Use CPython 3.15.2 or newer on the 3.15 line. Commit the changes to release
+and build from the clean checkout into a new directory under `dist`.
 
 ```powershell
-uv run --no-project --python 3.15 scripts\build_release.py --repo . --output C:\releases\kokoro-onnx
+.venv\Scripts\python.exe scripts\build_release.py --repo . --output dist\v0.9.5 --website
 ```
 
-The output directory must not already exist. The builder emits a wheel, source
-distribution, SHA-256 manifest, and source-commit provenance. Pass `--javascript`
-when building the sibling Kokoro repository to include its tested npm package
-and production web-demo ZIP. An optional `--index-url` selects a build-dependency
-mirror without changing the project lock.
+The command builds the wheel, source distribution and production website in
+place. It records the source commit and SHA-256 digests alongside the artifacts.
+Pass `--no-isolation` when the selected interpreter already has the standard
+`build` frontend and Hatchling 1.33 installed.
 
-A clean source build requeires every platform/model is production-ready.
-Fix compatibility gaps and always use fix existing errors and issues properly.
-See the [release guide](https://darbotlm.github.io/kokoro-onnx/releases/).
+## Windows x64 CPU installation and checks
 
-## Publish new version
-
-```console
-rm -rf dist
-uv build
-UV_PUBLISH_TOKEN="pypi token here" uv publish
+```powershell
+uv venv --python 3.15.2 --allow-existing .venv
+uv pip install --python .venv --require-hashes -r requirements-windows-cpu.lock
+uv pip install --python .venv .
+uv pip check --python .venv
+.venv\Scripts\ruff.exe check .
+.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-## Format and lint
+Set `KOKORO_TEST_MODEL` and `KOKORO_TEST_VOICES` to the model and voice bank
+to exercise synthesis and streaming. The optional voice converter additionally
+uses PyTorch, requests and tqdm. The Windows CPU lock uses the public FONNX CPU
+wheel. The all-platform resolver also needs a compatible `onnxruntime-gpu`
+distribution and CPU distributions for each required OS and architecture.
+See the [platform matrix](https://darbotlm.github.io/kokoro-onnx/compatibility/).
 
-```console
-uv run ruff format
-uv run ruff check
-```
+To regenerate the Windows CPU lock from the manifest and development group:
 
-## Compatibility tests
-
-```console
-uv sync --locked
-uv run --locked python -m unittest discover -s tests -v
+```powershell
+uv pip compile pyproject.toml --group dev --python .venv --python-platform x86_64-pc-windows-msvc --generate-hashes --emit-find-links --no-header -o requirements-windows-cpu.lock
 ```
 
 Model export uses Python 3.15.2 and the sibling `..\kokoro` and `..\misaki`
@@ -54,7 +49,7 @@ export environment:
 uv run scripts/export.py --help
 ```
 
-The exporter requires the latest version of PyTorch, ONNX, ONNXScript
+The exporter declares its PyTorch, ONNX, and ONNX Script requirements in the script metadata.
 
 
 ### Audio reconstruction

@@ -4,14 +4,17 @@ title: Compatibility and release gates
 
 ## Python platform matrix
 
-| Target | Package support | Important qualification |
+| Target | Available native artifacts | Verification |
 | --- | --- | --- |
-| Windows x64, Python 3.15 | Native ONNX / NumPy wheels | PyPI PyTorch builds are CPU-only |
-| Linux x64, Python 3.15 | CPU and NVIDIA runtime packages | GPU requires compatible driver and libraries |
-| Linux ARM64, Python 3.15 | CPU ONNX wheels | The ONNX GPU extra excludes this architecture |
-| Apple Silicon macOS 14+, Python 3.15 | CPU ONNX wheels | An INT8 inference regression remains under investigation |
-| Intel macOS | Not supported by this fork's native-wheel matrix | No Python 3.15 ONNX Runtime wheels |
-| Python 3.15.2 or newer | Build proper release |
+| Windows x64, CPython 3.15.2 | ONNX Runtime 1.33 and ONNX 1.24 CPU wheels | Real speech and ONNX inference pass |
+| Windows x64, CPython 3.15.2t | Free-threaded CPU wheels in the wheelhouse | Separate ABI; standard CPython checks do not validate it |
+| Windows/Linux x64, GPU | Compatible ONNX Runtime 1.33 GPU wheels missing | GPU installation and inference remain unverified |
+| Linux x64/ARM64 and macOS ARM64, CPU | Compatible local ONNX Runtime 1.33 wheels missing | Declared targets cannot currently resolve |
+
+The Windows x64 CPU dependency lock is `requirements-windows-cpu.lock`.
+The universal lock cannot resolve all declared targets until the native wheels
+are available. PyPI supplies ONNX Runtime GPU 1.32.0; this fork requires at
+least 1.33.0.
 
 ## Important package lines
 

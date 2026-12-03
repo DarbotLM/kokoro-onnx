@@ -31,7 +31,7 @@ class Kokoro:
     ):
         # Show useful information for bug reports
         log.debug(
-            f"koko-onnx version {importlib.metadata.version('kokoro-onnx')} on {platform.platform()} {platform.version()}"
+            f"kokoro-onnx version {importlib.metadata.version('kokoro-onnx')} on {platform.platform()} {platform.version()}"
         )
         self._setup(
             session=create_session(model_path),

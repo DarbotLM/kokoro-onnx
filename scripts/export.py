@@ -1,17 +1,20 @@
 # /// script
-# requires-python = ">=3.15"
+# requires-python = ">=3.15.2,<3.16"
 # dependencies = [
 #     "kokoro>=0.9.4",
 #     "misaki[en]==0.9.4+py315.2",
 #     "numpy>=2.5.5,<3",
 #     "coloredlogs",
 #     "onnx>=1.24.0,<2",
-#     "onnx-ir>=1.0.0,<2",
+#     "onnx-ir>=1.1.0,<2",
 #     "onnxruntime>=1.33.0,<2",
 #     "psutil",
 #     "onnxscript>=0.7.2,<0.8",
-#     "torch>=2.14.0,<3",
+#     "torch>=2.15.0,<3",
 # ]
+#
+# [tool.uv]
+# find-links = ["https://github.com/DarbotLM/fonnx/releases/expanded_assets/py315-2026.12.02"]
 #
 # [tool.uv.sources]
 # kokoro = { path = "../../kokoro" }

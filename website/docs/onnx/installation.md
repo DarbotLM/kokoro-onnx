@@ -2,10 +2,13 @@
 title: Install ONNX and generate audio
 ---
 
-From the fork checkout:
+From the fork checkout on Windows x64:
 
 ```powershell
-uv sync --locked
+uv venv --python 3.15.2 --allow-existing .venv
+uv pip install --python .venv --require-hashes -r requirements-windows-cpu.lock
+uv pip install --python .venv .
+uv pip check --python .venv
 curl.exe --fail --location --output kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
 curl.exe --fail --location --output voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
 ```
@@ -32,7 +35,7 @@ finally:
     tts.voices.close()
 ```
 
-Run `uv run hello.py` from the checkout. SoundFile is in its development group.
+Run `.venv\Scripts\python.exe hello.py` from the checkout. SoundFile is in its development group.
 Applications installing only the wheel should install SoundFile explicitly if
 they use the example's WAV writer.
 

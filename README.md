@@ -33,54 +33,23 @@ TTS with onnx runtime based on [Kokoro-TTS](https://huggingface.co/spaces/hexgra
 
 ## Setup
 
-Use this Python 3.15 fork rather than the older published release:
+Install from this checkout on Windows x64 using the standard CPython 3.15.2
+interpreter and the released CPU runtime:
 
-```console
+```powershell
 git clone https://github.com/DarbotLM/kokoro-onnx.git
 cd kokoro-onnx
-uv sync --locked
+uv venv --python 3.15.2 --allow-existing .venv
+uv pip install --python .venv --require-hashes -r requirements-windows-cpu.lock
+uv pip install --python .venv .
+uv pip check --python .venv
 ```
 
-For the corrected audio reconstruction, export a new model with this fork's
-[export workflow](BUILDING.md#audio-reconstruction) and the corrected sibling
-Kokoro source. The upstream model downloads below are not rebuilt by installing
-this package. Do not use them as evidence that the reconstruction repair is active.
-
-```console
-pip install -U kokoro-onnx
-```
-
-<details>
-
-<summary>Instructions</summary>
-
-1. Install [uv](https://docs.astral.sh/uv/getting-started/installation) for isolated Python (Recommend).
-
-```console
-pip install uv
-```
-
-2. Create new project folder (you name it)
-3. Run in the project folder
-
-```console
-uv init -p 3.15
-uv add kokoro-onnx soundfile
-```
-
-4. Paste the contents of [`examples/save.py`](https://github.com/thewh1teagle/kokoro-onnx/blob/main/examples/save.py) in `hello.py`
-5. Download the files [`kokoro-v1.0.onnx`](https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx), and [`voices-v1.0.bin`](https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin) and place them in the same directory.
-6. Run
-
-```console
-uv run hello.py
-```
-
-You can edit the text in `hello.py`
-
-That's it! `audio.wav` should be created.
-
-</details>
+Download the ONNX model and voices described in the
+[installation guide](https://darbotlm.github.io/kokoro-onnx/onnx/installation/),
+then run `.venv\Scripts\python.exe examples\save.py` to generate a WAV.
+For the corrected audio reconstruction, export a model from the sibling Kokoro
+source using the [export workflow](BUILDING.md#audio-reconstruction).
 
 ## Examples
 
@@ -88,26 +57,16 @@ See [examples](examples)
 
 ### Python compatibility
 
-The package requires CPython 3.15.2+, NumPy 2.5.5+, and ONNX Runtime 1.33.0+
-(`cp315` / `cp315t`). Both standard (GIL-enabled) and free-threaded (`GIL=False`,
-`python3.15t`) CPython 3.15.2 builds are supported and validated. Native `cp315`
-and `cp315t` wheels for `onnxruntime 1.33.0` (LTO, no telemetry, `pybind11 3.1.0`,
-`CMake 4.5.1`, `Ninja 1.13.2`), `onnx 1.24.0` (`nanobind 3.1.0`), and
-`ml_dtypes 0.7.0` are provided through
-[DarbotLM/fonnx](https://github.com/DarbotLM/fonnx/releases) and resolved via
-`[tool.uv] find-links` for local sibling checkouts (`../dist/wheels-cp315`).
+The wrapper requires Python 3.15.2+, NumPy 2.5.5+, and ONNX Runtime 1.33+.
+The Windows CPU lock targets standard CPython on x64. FONNX also publishes a
+separate free-threaded wheel; its ABI requires separate inference verification.
+See the [FONNX native wheels](https://github.com/DarbotLM/fonnx/releases/tag/py315-2026.12.02).
 
-
-
-The `gpu` extra supports Windows/Linux x64 and installs ONNX Runtime GPU with
-its CUDA 13.x and cuDNN 9.x runtime dependencies. See `uv.lock` for the pinned
-component versions. Native wheels are checked against the supported platforms,
-so Windows does not receive a Linux-only cuBLAS release.
-
-```powershell
-uv sync --locked --extra gpu
-uv run --no-sync python examples\with_cuda.py
-```
+The `gpu` extra requires ONNX Runtime GPU 1.33+ for Windows/Linux x64. PyPI's
+1.32.0 release does not supply that dependency, and the FONNX release supplies
+Windows CPU wheels. Non-Windows or accelerated deployments must provide a
+compatible native backend. The universal `uv.lock` predates these requirements;
+use `requirements-windows-cpu.lock` for the verified production installation.
 
 An NVIDIA driver compatible with CUDA 13 is required. Runtime DLLs are preloaded
 automatically, TensorRT is opt-in through `ONNX_PROVIDER`, and unavailable

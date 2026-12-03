@@ -1,10 +1,10 @@
 # /// script
-# requires-python = ">=3.15"
+# requires-python = ">=3.15.2,<3.16"
 # dependencies = [
-#     "numpy>=2.5.3,<3",
+#     "numpy>=2.5.5,<3",
 #     "requests",
-#     "torch>=2.14.0,<3",
-#     "tqdm>=4.67.1",
+#     "torch>=2.15.0,<3",
+#     "tqdm>=4.70.1",
 # ]
 # ///
 """
