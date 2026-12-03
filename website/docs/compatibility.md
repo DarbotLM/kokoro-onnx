@@ -26,9 +26,9 @@ supports **both `trf=False` (`en_core_web_sm`) and `trf=True` (`en_core_web_trf`
 via the `misaki[trf]` extra (`spacy-curated-transformers 0.3.1`,
 `curated-transformers 0.1.1`, `curated-tokenizers 0.0.9`).
 
-The Kokoro web demo now pins stable React 19.3 and Vite 8.3, replacing the
-earlier canary/beta versions. The documentation site and a2swe use stable
-React 19.3 as well. Remotion packages must remain on the same stable version.
+The Kokoro web demo pins stable **React 19.3.1**, **Vite 8.4.1**, and
+**Motion 14.14**. The documentation site and a2swe use stable React 19.3.1 as
+well. Remotion packages must remain on the same stable version.
 
 
 Release notes must identify the tested platform, source SHA, model/provider
