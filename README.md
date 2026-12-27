@@ -62,19 +62,12 @@ The Windows CPU lock targets standard CPython on x64. FONNX also publishes a
 separate free-threaded wheel; its ABI requires separate inference verification.
 See the [FONNX native wheels](https://github.com/DarbotLM/fonnx/releases/tag/py315-2026.12.02).
 
-The `gpu` extra requires ONNX Runtime GPU 1.33+ for Windows/Linux x64. PyPI's
-1.32.0 release does not supply that dependency, and the FONNX release supplies
-Windows CPU wheels. Non-Windows or accelerated deployments must provide a
-compatible native backend. The universal `uv.lock` predates these requirements;
-use `requirements-windows-cpu.lock` for the verified production installation.
-
-An NVIDIA driver compatible with CUDA 13 is required. Runtime DLLs are preloaded
-automatically, TensorRT is opt-in through `ONNX_PROVIDER`, and unavailable
-requested providers fail explicitly rather than appearing to succeed on CPU.
-Set `ONNX_PROVIDER=CPUExecutionProvider` to select CPU intentionally.
-The CPU and GPU ONNX distributions share module files: if a CPU reinstall
-overwrites the GPU module, reinstall `onnxruntime-gpu` last. This condition is
-detected and reported instead of silently losing CUDA support.
+The supported Python 3.15 production artifact is the verified FONNX CPU wheel.
+No compatible `onnxruntime-gpu` 1.33+ distribution is published for this
+interpreter, so the package no longer advertises an unsatisfiable `gpu` extra.
+`ONNX_PROVIDER` can still select any provider present in the installed runtime;
+an unavailable requested provider fails explicitly rather than silently using
+CPU. Set `ONNX_PROVIDER=CPUExecutionProvider` to select CPU intentionally.
 
 
 The web demo uses Gradio 6.33+ and keeps text input, phoneme output, audio
